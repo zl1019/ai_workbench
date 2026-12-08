@@ -1,0 +1,5 @@
+data/*.db
+data/*.db-*
+.venv/
+__pycache__/
+*.py[cod]

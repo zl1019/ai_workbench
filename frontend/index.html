@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AI 工作台流程运行与产物展示界面" />
+    <title>AI 工作台 · Agno 多类型产物流程</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主导航">
+        <a class="brand" href="#" aria-label="AI 工作台首页">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>造物台</span>
+        </a>
+
+        <nav class="primary-nav">
+          <a class="nav-item active" href="#" aria-current="page">
+            <span class="nav-icon">⌘</span><span>运行工作台</span>
+          </a>
+          <a class="nav-item" href="#"><span class="nav-icon">◇</span><span>工作流</span></a>
+          <a class="nav-item" href="#"><span class="nav-icon">◫</span><span>智能体</span></a>
+          <a class="nav-item" href="#"><span class="nav-icon">◎</span><span>知识库</span></a>
+        </nav>
+
+        <div class="sidebar-section">
+          <p class="sidebar-label">最近运行</p>
+          <div class="recent-runs" id="recentRuns" aria-live="polite">
+            <span class="recent-runs-empty">正在读取历史 Run…</span>
+          </div>
+        </div>
+
+        <button class="profile" type="button">
+          <span class="avatar">Z</span>
+          <span><b>周亦</b><small>工作空间管理员</small></span>
+          <span class="more">•••</span>
+        </button>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="breadcrumb">
+            <span>运行工作台</span><i>/</i><strong>Agno 多类型产物测试</strong>
+          </div>
+          <div class="top-actions">
+            <span class="saved-state"><i></i>已保存</span>
+            <button class="icon-button" type="button" title="更多操作">•••</button>
+            <button class="button secondary" id="stopButton" type="button">停止</button>
+            <button class="button primary" id="rerunButton" type="button">
+              <span class="play-icon">▶</span><span>运行</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="run-overview" aria-labelledby="run-title">
+          <div class="run-heading">
+            <div>
+              <div class="eyebrow"><span class="status-pill waiting" id="runStatus">准备连接</span><span id="runId">—</span></div>
+              <h1 id="run-title">Agno 多类型产物测试</h1>
+              <p>输入测试主题，由 Agno 生成文字、JSON 和 HTML，经用户确认后生成 Excel。</p>
+            </div>
+            <dl class="run-meta">
+              <div><dt>开始时间</dt><dd id="startedAt">—</dd></div>
+              <div><dt>已运行</dt><dd id="elapsedTime">0s</dd></div>
+              <div><dt>当前节点</dt><dd id="nodeProgress">— / 5</dd></div>
+              <div><dt>状态</dt><dd id="statusText">准备中</dd></div>
+            </dl>
+          </div>
+
+          <div class="flow-card">
+            <div class="section-toolbar">
+              <div>
+                <h2>运行流程</h2>
+                <span id="flowSummary">5 个节点 · Agno Runtime</span>
+              </div>
+              <div class="canvas-tools" aria-label="画布工具">
+                <button type="button" title="缩小">−</button>
+                <span>100%</span>
+                <button type="button" title="放大">＋</button>
+                <button type="button" title="适应画布">⌗</button>
+              </div>
+            </div>
+
+            <div class="flow-canvas" id="flowCanvas" role="list" aria-label="流程节点">
+              <button class="flow-node done" data-node="input" type="button" role="listitem">
+                <span class="node-icon input">↳</span>
+                <span class="node-copy"><small>用户输入</small><b>配置测试主题</b><em>已完成</em></span>
+                <span class="node-state">✓</span>
+              </button>
+              <span class="connector done"><i></i></span>
+              <button class="flow-node done" data-node="search" type="button" role="listitem">
+                <span class="node-icon search">⌕</span>
+                <span class="node-copy"><small>Agno Step</small><b>生成文字与 JSON</b><em>待运行</em></span>
+                <span class="node-state">✓</span>
+              </button>
+              <span class="connector done"><i></i></span>
+              <button class="flow-node done" data-node="organize" type="button" role="listitem">
+                <span class="node-icon organize">≡</span>
+                <span class="node-copy"><small>Agno Step</small><b>生成 HTML 报告</b><em>待运行</em></span>
+                <span class="node-state">✓</span>
+              </button>
+              <span class="connector done"><i></i></span>
+              <button class="flow-node waiting selected" data-node="review" type="button" role="listitem">
+                <span class="node-icon review">✓</span>
+                <span class="node-copy"><small>HumanReview</small><b>确认产物预览</b><em>等待操作</em></span>
+                <span class="node-state waiting">!</span>
+              </button>
+              <span class="connector pending"><i></i></span>
+              <button class="flow-node pending" data-node="report" type="button" role="listitem">
+                <span class="node-icon report">✦</span>
+                <span class="node-copy"><small>Agno Step</small><b>生成 Excel 与总结</b><em>尚未开始</em></span>
+                <span class="node-state pending">5</span>
+              </button>
+            </div>
+          </div>
+
+        </section>
+
+        <section class="execution-grid">
+          <section class="interaction-card" id="interactionCard" aria-live="polite">
+            <div class="interaction-marker"><span>!</span></div>
+            <div class="interaction-copy">
+              <span class="interaction-kicker">需要你的操作</span>
+              <h2 id="interactionTitle">配置测试主题</h2>
+              <p id="interactionDescription">填写主题后点击运行，届时才会创建 Run。</p>
+            </div>
+            <div class="review-facts">
+              <div><span>结果文件</span><b>organized-results.xlsx</b></div>
+              <div><span>有效数据</span><b>14 条</b></div>
+              <div><span>校验状态</span><b class="valid-state">已通过</b></div>
+            </div>
+            <div class="interaction-body" id="interactionBody"></div>
+          </section>
+
+          <article class="panel workspace-panel" id="workspacePanel">
+            <div class="panel-header">
+              <div class="tabs" role="tablist" aria-label="运行内容">
+                <button class="tab active" role="tab" aria-selected="true" data-workspace-tab="result" type="button">运行结果 <span id="outputCount">0</span></button>
+                <button class="tab" role="tab" aria-selected="false" data-workspace-tab="logs" type="button">运行日志 <span id="logCount">0</span></button>
+              </div>
+              <div class="panel-actions" id="logActions" hidden>
+                <button class="subtle-button" id="logFilter" type="button">全部级别⌄</button>
+                <button class="icon-button small" id="clearLogs" type="button" title="清空日志">⌫</button>
+              </div>
+            </div>
+
+            <section class="workspace-tab-panel" id="resultTabPanel" role="tabpanel">
+            <div class="result-context"><b>节点输出</b><span class="result-source">整理搜索结果</span></div>
+
+            <div class="artifact-tabs" id="artifactTabs" role="tablist" aria-label="节点输出"></div>
+
+            <div class="result-summary">
+              <span class="summary-icon">▦</span>
+              <div><b>organized-results.xlsx · 14 条结果</b><p>整理结果已就绪，可筛选、检查并导出</p></div>
+              <button type="button" title="复制摘要" id="copySummary">□</button>
+            </div>
+
+            <div class="viewer-toolbar" id="viewerToolbar">
+              <div class="viewer-modes" id="viewerModes"></div>
+              <span id="artifactMeta">等待节点输出</span>
+            </div>
+
+            <div class="spread-wrap" id="tableView" aria-label="SpreadJS 工作簿预览">
+              <div class="spread-toolbar"><span class="cell-name">A1</span><span class="formula-mark">fx</span><span>AI Agent 工作台进入产品化阶段</span></div>
+              <table class="spread-grid">
+                <thead><tr><th class="row-number"></th><th>A · 标题</th><th>B · URL</th><th>C · 来源</th><th>D · 内容摘要</th></tr></thead>
+                <tbody id="spreadBody">
+                  <tr><th class="row-number">1</th><td class="selected-cell">AI Agent 工作台进入产品化阶段</td><td class="link-cell">https://example.com/agent-workbench</td><td>TechFlow</td><td>企业开始构建覆盖流程、日志、审核和结果交付的一体化工作台。</td></tr>
+                  <tr><th class="row-number">2</th><td>多智能体协作成为新趋势</td><td class="link-cell">https://example.com/multi-agent</td><td>AI 前线</td><td>多智能体从实验场景逐步进入业务流程。</td></tr>
+                  <tr><th class="row-number">3</th><td>Agent 可观测性需求增长</td><td class="link-cell">https://example.com/observability</td><td>开发者周刊</td><td>运行轨迹、成本和输出质量成为平台关键能力。</td></tr>
+                  <tr><th class="row-number">4</th><td>人在回路中的审核机制</td><td class="link-cell">https://example.com/human-loop</td><td>产品沉思录</td><td>高风险节点普遍采用可配置人工确认。</td></tr>
+                </tbody>
+              </table>
+              <div class="sheet-tabs"><button type="button">‹</button><button class="active" type="button">organize_results__news</button><span>＋</span></div>
+            </div>
+            <div class="json-viewer" id="jsonViewer" hidden></div>
+            <div class="text-viewer" id="textViewer" hidden></div>
+            <iframe class="html-viewer" id="htmlViewer" sandbox="allow-scripts" title="HTML 输出预览" hidden></iframe>
+
+            <footer class="result-footer">
+              <span id="resultCount">等待结果</span>
+              <div>
+                <button class="button secondary compact" id="fullscreenOutput" type="button">全屏查看</button>
+                <button class="button dark compact" id="downloadOutput" type="button">下载原文件</button>
+              </div>
+            </footer>
+            </section>
+
+            <section class="workspace-tab-panel logs-tab-panel" id="logsTabPanel" role="tabpanel" hidden>
+              <div class="log-stream" id="logStream" aria-live="polite"></div>
+              <footer class="panel-footer">
+                <span><i class="live-dot"></i>当前节点日志</span>
+                <button id="scrollBottom" type="button">滚动到底部</button>
+              </footer>
+            </section>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>

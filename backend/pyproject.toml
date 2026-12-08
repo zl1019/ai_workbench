@@ -1,0 +1,13 @@
+[project]
+name = "ai-workbench-backend"
+version = "0.1.0"
+description = "FastAPI and Agno backend for the AI workbench"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "agno>=3.1,<4",
+    "aiosqlite>=0.20,<1",
+    "fastapi>=0.165.0",
+    "sqlalchemy[asyncio]>=2,<3",
+    "uvicorn>=0.54.0",
+]

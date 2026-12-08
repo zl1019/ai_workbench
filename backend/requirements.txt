@@ -1,0 +1,5 @@
+agno>=3.1,<4
+aiosqlite>=0.20,<1
+fastapi>=0.115,<1
+sqlalchemy[asyncio]>=2,<3
+uvicorn[standard]>=0.34,<1
